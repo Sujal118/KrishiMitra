@@ -1,17 +1,20 @@
 import hashlib
 import hmac
 import secrets
+import uuid
 from datetime import UTC, datetime, timedelta
 
 import jwt
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.core.errors import AppError
 from app.integrations.sms import SmsProvider
 from app.modules.auth.models import OtpCode
-from app.modules.users.models import User
+from app.modules.auth.schemas import RegisterPayload
+from app.modules.users.models import BuyerProfile, FarmerProfile, User
 
 OTP_EXPIRY_SECONDS = 300
 OTP_RATE_LIMIT_WINDOW_MINUTES = 10
@@ -62,6 +65,55 @@ def create_signup_token(phone: str, settings: Settings) -> str:
         "exp": int((now + timedelta(minutes=SIGNUP_TOKEN_EXPIRY_MINUTES)).timestamp()),
     }
     return jwt.encode(payload, settings.jwt_secret, algorithm=JWT_ALGORITHM)
+
+
+def decode_signup_token(token: str, settings: Settings) -> str:
+    """Validate a signup JWT and return the verified phone number."""
+    try:
+        claims = jwt.decode(token, settings.jwt_secret, algorithms=[JWT_ALGORITHM])
+    except jwt.PyJWTError as exc:
+        raise AppError(
+            code="UNAUTHORIZED",
+            message="Invalid or expired signup token",
+            status_code=401,
+        ) from exc
+
+    phone = claims.get("phone")
+    if claims.get("type") != "signup" or not isinstance(phone, str) or not phone:
+        raise AppError(
+            code="UNAUTHORIZED",
+            message="Invalid signup token",
+            status_code=401,
+        )
+    return phone
+
+
+def decode_access_token(token: str, settings: Settings) -> uuid.UUID:
+    """Validate an access JWT and return the authenticated user's UUID."""
+    try:
+        claims = jwt.decode(token, settings.jwt_secret, algorithms=[JWT_ALGORITHM])
+    except jwt.PyJWTError as exc:
+        raise AppError(
+            code="UNAUTHORIZED",
+            message="Invalid or expired access token",
+            status_code=401,
+        ) from exc
+
+    sub = claims.get("sub")
+    if claims.get("type") != "access" or not isinstance(sub, str):
+        raise AppError(
+            code="UNAUTHORIZED",
+            message="Invalid access token",
+            status_code=401,
+        )
+    try:
+        return uuid.UUID(sub)
+    except ValueError as exc:
+        raise AppError(
+            code="UNAUTHORIZED",
+            message="Invalid access token",
+            status_code=401,
+        ) from exc
 
 
 def request_otp(
@@ -177,3 +229,55 @@ def verify_otp(
         "access_token": create_access_token(user, settings),
         "is_new": False,
     }
+
+
+def register_user(
+    db: Session,
+    payload: RegisterPayload,
+    settings: Settings,
+) -> dict[str, str]:
+    """Create a new farmer or buyer user and role profile from a signup token."""
+    phone = decode_signup_token(payload.signup_token, settings)
+
+    existing = db.scalar(select(User).where(User.phone == phone))
+    if existing is not None:
+        raise AppError(
+            code="CONFLICT",
+            message="Phone number is already registered",
+            status_code=409,
+        )
+
+    user = User(
+        phone=phone,
+        name=payload.name,
+        email=payload.email,
+        role=payload.role,
+        state=payload.state,
+        district=payload.district,
+        locality=payload.locality,
+    )
+    db.add(user)
+    try:
+        db.flush()
+    except IntegrityError as exc:
+        db.rollback()
+        raise AppError(
+            code="CONFLICT",
+            message="Phone number is already registered",
+            status_code=409,
+        ) from exc
+
+    if payload.role == "farmer":
+        db.add(FarmerProfile(user_id=user.id, farm_name=payload.farm_name))
+    else:
+        db.add(
+            BuyerProfile(
+                user_id=user.id,
+                buyer_type=payload.buyer_type or "",
+                business_address=payload.business_address,
+                gst_number=payload.gst_number,
+            )
+        )
+
+    db.commit()
+    return {"access_token": create_access_token(user, settings)}

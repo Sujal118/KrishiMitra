@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
@@ -12,8 +12,10 @@ from app.modules.auth.schemas import (
     OtpVerifyExistingUserResponse,
     OtpVerifyNewUserResponse,
     OtpVerifyPayload,
+    RegisterPayload,
+    RegisterResponse,
 )
-from app.modules.auth.service import request_otp, verify_otp
+from app.modules.auth.service import register_user, request_otp, verify_otp
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -47,3 +49,17 @@ def otp_verify(
 ) -> dict[str, str | bool]:
     """Verify a login OTP and return an access token or signup token."""
     return verify_otp(db, payload.phone, payload.code, settings)
+
+
+@router.post(
+    "/register",
+    response_model=RegisterResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def register(
+    payload: RegisterPayload,
+    db: Annotated[Session, Depends(get_db)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, str]:
+    """Register a new farmer or buyer using a verified signup token."""
+    return register_user(db, payload, settings)

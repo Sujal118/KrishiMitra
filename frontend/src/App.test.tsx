@@ -2,22 +2,23 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import App from './App.tsx'
+import { AuthProvider } from './features/auth/AuthContext.tsx'
 
 describe('App', () => {
-  it('renders the KrishiMitra heading and theme demo', () => {
+  it('redirects unauthenticated users to the login screen', () => {
+    window.history.replaceState({}, '', '/profile')
     const queryClient = new QueryClient()
     render(
       <QueryClientProvider client={queryClient}>
-        <App />
+        <AuthProvider>
+          <App />
+        </AuthProvider>
       </QueryClientProvider>,
     )
 
     expect(
-      screen.getByRole('heading', { name: /krishimitra/i }),
+      screen.getByRole('heading', { name: /krishimitra login/i }),
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole('button', { name: /sell produce/i }),
-    ).toBeInTheDocument()
-    expect(screen.getByText(/available/i)).toBeInTheDocument()
+    expect(window.location.pathname).toBe('/login')
   })
 })

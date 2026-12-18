@@ -1,48 +1,94 @@
+import { useCallback, useEffect, useState } from 'react'
+import {
+  Toast,
+  type ToastMessage,
+  type ToastVariant,
+} from './components/Toast.tsx'
+import { useAuth } from './features/auth/authContext.ts'
+import { LoginScreen } from './features/auth/LoginScreen.tsx'
+import { ProfileScreen } from './features/auth/ProfileScreen.tsx'
+import { ProfileSetupScreen } from './features/auth/ProfileSetupScreen.tsx'
+
+function resolveActivePath(
+  path: string,
+  isAuthenticated: boolean,
+  hasSignupToken: boolean,
+): string {
+  if (isAuthenticated) {
+    return path === '/login' || path === '/register' ? '/profile' : path
+  }
+  if (path === '/register' && hasSignupToken) {
+    return '/register'
+  }
+  return '/login'
+}
+
 function App() {
+  const { isAuthenticated, signupToken, clearSession } = useAuth()
+  const [path, setPath] = useState(() => window.location.pathname)
+  const [toast, setToast] = useState<ToastMessage | null>(null)
+
+  const activePath = resolveActivePath(
+    path,
+    isAuthenticated,
+    Boolean(signupToken),
+  )
+
+  const navigate = useCallback((nextPath: string, replace = false) => {
+    if (window.location.pathname !== nextPath) {
+      if (replace) {
+        window.history.replaceState({}, '', nextPath)
+      } else {
+        window.history.pushState({}, '', nextPath)
+      }
+    }
+    setPath(nextPath)
+  }, [])
+
+  const showToast = useCallback((variant: ToastVariant, message: string) => {
+    setToast({ id: Date.now(), variant, message })
+  }, [])
+
+  useEffect(() => {
+    const onPopState = () => setPath(window.location.pathname)
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  useEffect(() => {
+    if (window.location.pathname !== activePath) {
+      window.history.replaceState({}, '', activePath)
+    }
+  }, [activePath])
+
   return (
-    <main className="min-h-screen bg-background text-text flex items-center justify-center p-6">
-      <div className="w-full max-w-[1200px] flex flex-col items-center gap-6">
-        <header className="text-center space-y-2">
-          <h1 className="text-[32px] font-bold">KrishiMitra</h1>
-          <p className="text-[16px]">
-            Agricultural marketplace for farmers and buyers.
-          </p>
-        </header>
+    <main className="min-h-screen bg-background text-text flex flex-col items-center justify-center p-6">
+      {activePath === '/register' && signupToken ? (
+        <ProfileSetupScreen
+          onComplete={() => navigate('/profile', true)}
+          onCancel={() => {
+            clearSession()
+            navigate('/login', true)
+          }}
+          onToast={showToast}
+        />
+      ) : isAuthenticated && activePath === '/profile' ? (
+        <ProfileScreen
+          onLogout={() => {
+            showToast('success', 'Logged out.')
+            navigate('/login', true)
+          }}
+          onToast={showToast}
+        />
+      ) : (
+        <LoginScreen
+          onLoginSuccess={() => navigate('/profile', true)}
+          onNeedsSignup={() => navigate('/register', true)}
+          onToast={showToast}
+        />
+      )}
 
-        <section
-          aria-label="Theme token preview"
-          className="w-full max-w-md bg-surface border border-border rounded-card shadow-card p-6 space-y-4"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h2 className="text-[20px] font-semibold">Onion — 500 kg</h2>
-              <p className="text-[14px]">Nashik · ₹25.00 / kg</p>
-            </div>
-            <span className="inline-flex items-center px-3 py-1 rounded-pill border border-success text-success text-[12px] font-semibold">
-              Available
-            </span>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center px-3 py-1 rounded-pill border border-secondary text-secondary text-[12px] font-semibold">
-              Pending
-            </span>
-            <span className="inline-flex items-center px-3 py-1 rounded-pill border border-warning text-warning text-[12px] font-semibold">
-              Disputed
-            </span>
-            <span className="inline-flex items-center px-3 py-1 rounded-pill border border-error text-error text-[12px] font-semibold">
-              Cancelled
-            </span>
-          </div>
-
-          <button
-            type="button"
-            className="w-full min-h-[44px] px-4 rounded-input bg-primary text-on-primary text-[16px] font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            Sell produce
-          </button>
-        </section>
-      </div>
+      <Toast toast={toast} onDismiss={() => setToast(null)} />
     </main>
   )
 }

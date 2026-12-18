@@ -13,7 +13,8 @@ Depends on: —
 Depends on: Foundation
 - [x] **Users and OTP migration**. Files: modules/auth, users. Verify: Tables exist.
 - [x] **OTP request and verify**. Files: modules/auth, integrations/sms. Verify: Console OTP logs in.
-- [ ] **Login and profile screens**. Files: features/auth. Verify: Register farmer and buyer.
+- [x] **Login and profile screens**. Files: features/auth. Verify: Register farmer and buyer.
+  - Note: Added `POST /api/v1/auth/register`, `GET /api/v1/me`, `PATCH /api/v1/me`, and `CORS_ORIGINS` middleware as backend prerequisites for these screens.
 - [ ] **Refresh, logout, role checks**. Files: core/security.py. Verify: Wrong role gets 403.
 **Definition of Done:** Auth tests pass.
 
