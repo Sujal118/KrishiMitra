@@ -5,7 +5,7 @@ Update this file after **every** task and commit it.
 
 ## Current status
 - Phase: Phase 1 (Foundation)
-- Current task: Phase 1, Task 2 done (next: Phase 1, Task 3)
+- Current task: Phase 1, Task 3 — code complete, connection pending
 - Last updated: 2026-12-18
 
 ## Done
@@ -13,10 +13,11 @@ Update this file after **every** task and commit it.
 - [x] Phase 1, Task 2: Scaffold React app (`frontend/src`, `frontend/package.json`, `frontend/vite.config.ts`, `frontend/vitest.config.ts`, `frontend/src/App.test.tsx`)
 
 ## Next steps
-1. PLAN.md, Phase 1, Task 3
+1. Verify remote PostgreSQL connection (`python scripts/check_db.py`) and run `alembic upgrade head` for Phase 1, Task 3
+2. PLAN.md, Phase 1, Task 4
 
 ## In progress / unfinished
-- None
+- Phase 1, Task 3 (`Connect PostgreSQL and Alembic`): **code complete, connection pending** (`backend/scripts/check_db.py` failed with `OperationalError`; `alembic upgrade head --sql` and offline `pytest` pass)
 
 ## Decisions made
 - Stack: React + FastAPI + PostgreSQL (modular monolith)
