@@ -4,7 +4,7 @@ Each task should take 1–2 hours; split any that grows. Tasks run top to bottom
 ## Phase 1: Foundation
 Depends on: —
 - [x] **Scaffold FastAPI with /health**. Files: backend/app/main.py. Verify: GET /health returns ok.
-- [ ] **Scaffold React app**. Files: frontend/src. Verify: Page loads.
+- [x] **Scaffold React app**. Files: frontend/src. Verify: Page loads.
 - [ ] **Connect PostgreSQL and Alembic**. Files: core/db.py, alembic. Verify: alembic upgrade head works.
 - [ ] **Error format and theme tokens**. Files: core/errors.py, styles. Verify: Sample error and theme match docs.
 **Definition of Done:** Both apps run locally.
