@@ -21,7 +21,12 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    environment: str = "development"
     database_url: str = "postgresql+psycopg://postgres:password@localhost:5432/agri"
+    jwt_secret: str = "dev-jwt-secret-change-me"
+    otp_secret: str = "dev-otp-secret-change-me"
+    sms_provider: str = "console"
+    sms_api_key: str = ""
     cors_origins: str = "http://localhost:5173"
     frontend_url: str = "http://localhost:5173"
 

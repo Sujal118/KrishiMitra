@@ -12,7 +12,7 @@ Depends on: —
 ## Phase 2: Auth
 Depends on: Foundation
 - [x] **Users and OTP migration**. Files: modules/auth, users. Verify: Tables exist.
-- [ ] **OTP request and verify**. Files: modules/auth, integrations/sms. Verify: Console OTP logs in.
+- [x] **OTP request and verify**. Files: modules/auth, integrations/sms. Verify: Console OTP logs in.
 - [ ] **Login and profile screens**. Files: features/auth. Verify: Register farmer and buyer.
 - [ ] **Refresh, logout, role checks**. Files: core/security.py. Verify: Wrong role gets 403.
 **Definition of Done:** Auth tests pass.
