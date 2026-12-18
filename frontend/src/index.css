@@ -1,1 +1,28 @@
 @import "tailwindcss";
+@import "./styles/theme.css";
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-secondary: var(--color-secondary);
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-text: var(--color-text);
+  --color-border: var(--color-border);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+  --color-overlay: var(--color-overlay);
+
+  --font-sans: "Noto Sans", system-ui, sans-serif;
+
+  --radius-input: 8px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.12);
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+}

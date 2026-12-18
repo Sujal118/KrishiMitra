@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import App from './App.tsx'
 
 describe('App', () => {
-  it('renders the KrishiMitra heading', () => {
+  it('renders the KrishiMitra heading and theme demo', () => {
     const queryClient = new QueryClient()
     render(
       <QueryClientProvider client={queryClient}>
@@ -15,5 +15,9 @@ describe('App', () => {
     expect(
       screen.getByRole('heading', { name: /krishimitra/i }),
     ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /sell produce/i }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/available/i)).toBeInTheDocument()
   })
 })

@@ -1,0 +1,97 @@
+:root {
+  /* Colors - Light (DESIGN.md) */
+  --color-primary: #1B6B3A;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #8A5A00;
+  --color-background: #FAFAF5;
+  --color-surface: #FFFFFF;
+  --color-text: #1C241C;
+  --color-border: #6F786F;
+  --color-success: #1E7D32;
+  --color-warning: #8A5300;
+  --color-error: #B3261E;
+  --color-overlay: rgba(16, 20, 16, 0.6);
+
+  /* Typography (DESIGN.md) */
+  --font-sans: "Noto Sans", system-ui, sans-serif;
+  --text-12: 12px;
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-32: 32px;
+  --text-40: 40px;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --leading-body: 1.5;
+  --leading-heading: 1.25;
+
+  /* Spacing (DESIGN.md) */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* Radius (DESIGN.md) */
+  --radius-input: 8px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+
+  /* Shadow (DESIGN.md) */
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.12);
+
+  /* Layout (DESIGN.md) */
+  --content-max-width: 1200px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-primary: #6FCF97;
+    --color-on-primary: #0E1A12;
+    --color-secondary: #F2C14E;
+    --color-background: #101410;
+    --color-surface: #1A201A;
+    --color-text: #EEF2EA;
+    --color-border: #7d877dff;
+    --color-success: #7BD88F;
+    --color-warning: #FFC266;
+    --color-error: #FF8A80;
+    --color-overlay: rgba(0, 0, 0, 0.65);
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-primary: #6FCF97;
+  --color-on-primary: #0E1A12;
+  --color-secondary: #F2C14E;
+  --color-background: #101410;
+  --color-surface: #1A201A;
+  --color-text: #EEF2EA;
+  --color-border: #7d877dff;
+  --color-success: #7BD88F;
+  --color-warning: #FFC266;
+  --color-error: #FF8A80;
+  --color-overlay: rgba(0, 0, 0, 0.65);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
+  line-height: var(--leading-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: var(--leading-heading);
+}

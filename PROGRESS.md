@@ -4,20 +4,21 @@ New AI agent: read this file first, then AGENTS.md and PLAN.md. Run `git log -10
 Update this file after **every** task and commit it.
 
 ## Current status
-- Phase: Phase 1 (Foundation)
-- Current task: Phase 1, Task 3 — code complete, connection pending
-- Last updated: 2026-12-18
+- Phase: Phase 1 (Foundation) — complete
+- Current task: Phase 1, Task 4 done (next: Phase 2, Task 1)
+- Last updated: 2026-12-19
 
 ## Done
 - [x] Phase 1, Task 1: Scaffold FastAPI with `/health` (`backend/app/main.py`, `backend/tests/test_health.py`, `backend/requirements.txt`)
 - [x] Phase 1, Task 2: Scaffold React app (`frontend/src`, `frontend/package.json`, `frontend/vite.config.ts`, `frontend/vitest.config.ts`, `frontend/src/App.test.tsx`)
+- [x] Phase 1, Task 3: Connect PostgreSQL and Alembic (`backend/app/core/config.py`, `backend/app/core/db.py`, `backend/alembic/`, `backend/scripts/check_db.py`) — DB connection OK (`python scripts/check_db.py` and `alembic upgrade head` both passed)
+- [x] Phase 1, Task 4: Standard API error format (`backend/app/core/errors.py`, `backend/tests/test_errors.py`) and `DESIGN.md` theme tokens + demo (`frontend/src/styles/theme.css`, `frontend/src/index.css`, `frontend/src/App.tsx`)
 
 ## Next steps
-1. Verify remote PostgreSQL connection (`python scripts/check_db.py`) and run `alembic upgrade head` for Phase 1, Task 3
-2. PLAN.md, Phase 1, Task 4
+1. PLAN.md, Phase 2, Task 1
 
 ## In progress / unfinished
-- Phase 1, Task 3 (`Connect PostgreSQL and Alembic`): **code complete, connection pending** (`backend/scripts/check_db.py` failed with `OperationalError`; `alembic upgrade head --sql` and offline `pytest` pass)
+- None
 
 ## Decisions made
 - Stack: React + FastAPI + PostgreSQL (modular monolith)
