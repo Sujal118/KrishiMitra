@@ -1,13 +1,43 @@
+import uuid
 from collections.abc import Generator
+from datetime import datetime
 
-from sqlalchemy import create_engine, text
-from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+from sqlalchemy import DateTime, Uuid, create_engine, func, text
+from sqlalchemy.orm import (
+    DeclarativeBase,
+    Mapped,
+    Session,
+    mapped_column,
+    sessionmaker,
+)
 
 from app.core.config import get_settings, normalize_database_url
 
 
 class Base(DeclarativeBase):
-    """Shared SQLAlchemy declarative base for future ORM models."""
+    """Shared SQLAlchemy declarative base for ORM models."""
+
+
+class TimestampMixin:
+    """Standard UUID primary key and timestamp columns required by DATABASE.md."""
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        Uuid,
+        primary_key=True,
+        default=uuid.uuid4,
+        server_default=text("gen_random_uuid()"),
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
 
 
 settings = get_settings()

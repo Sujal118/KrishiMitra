@@ -5,6 +5,11 @@ from sqlalchemy import create_engine, pool
 from alembic import context
 from app.core.config import get_settings, normalize_database_url
 from app.core.db import Base
+from app.modules.auth import models as auth_models
+from app.modules.users import models as users_models
+
+# Ensure model modules are imported so Base.metadata includes all tables.
+_ = (auth_models, users_models)
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

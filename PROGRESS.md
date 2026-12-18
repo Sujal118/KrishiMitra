@@ -4,8 +4,8 @@ New AI agent: read this file first, then AGENTS.md and PLAN.md. Run `git log -10
 Update this file after **every** task and commit it.
 
 ## Current status
-- Phase: Phase 1 (Foundation) — complete
-- Current task: Phase 1, Task 4 done (next: Phase 2, Task 1)
+- Phase: Phase 2 (Auth)
+- Current task: Phase 2, Task 1 done (next: Phase 2, Task 2)
 - Last updated: 2026-12-19
 
 ## Done
@@ -13,9 +13,10 @@ Update this file after **every** task and commit it.
 - [x] Phase 1, Task 2: Scaffold React app (`frontend/src`, `frontend/package.json`, `frontend/vite.config.ts`, `frontend/vitest.config.ts`, `frontend/src/App.test.tsx`)
 - [x] Phase 1, Task 3: Connect PostgreSQL and Alembic (`backend/app/core/config.py`, `backend/app/core/db.py`, `backend/alembic/`, `backend/scripts/check_db.py`) — DB connection OK (`python scripts/check_db.py` and `alembic upgrade head` both passed)
 - [x] Phase 1, Task 4: Standard API error format (`backend/app/core/errors.py`, `backend/tests/test_errors.py`) and `DESIGN.md` theme tokens + demo (`frontend/src/styles/theme.css`, `frontend/src/index.css`, `frontend/src/App.tsx`)
+- [x] Phase 2, Task 1: Users and OTP models + Alembic migration `9ee26eb8c5ce` (`users`, `farmer_profiles`, `buyer_profiles`, `otp_codes`, `refresh_tokens`) with offline & live DB constraint tests
 
 ## Next steps
-1. PLAN.md, Phase 2, Task 1
+1. PLAN.md, Phase 2, Task 2
 
 ## In progress / unfinished
 - None
