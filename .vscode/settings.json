@@ -1,0 +1,21 @@
+{
+    "tasks.tasks": [
+        {
+            "type": "npm",
+            "script": "dev",
+            "path": "frontend",
+            "problemMatcher": [],
+            "label": "npm: dev - frontend",
+            "detail": "vite"
+        },
+        {
+            "type": "npm",
+            "script": "test",
+            "path": "frontend",
+            "group": "test",
+            "problemMatcher": [],
+            "label": "npm: test - frontend",
+            "detail": "vitest run"
+        }
+    ]
+}
